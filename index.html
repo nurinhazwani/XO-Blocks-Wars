@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tic-Tac-Toe: Power Blocks</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <h1>X0 : Block Wars</h1>
+            <h2>Tic-Tac-Toe</h2>
+
+            <p class="description">
+                Challenge the AI and use your Power Block
+                to control the board!
+            </p>
+        </header>
+
+        <section class="game-card">
+
+            <div class="player-info">
+                <div class="player human">
+                    <strong>PLAYER 1</strong>
+                    <span>X - YOU</span>
+                </div>
+
+                <div class="player ai">
+                    <strong>PLAYER 2</strong>
+                    <span>O - AI</span>
+                </div>
+            </div>
+
+            <div class="difficulty-container">
+    <label for="difficulty">AI Difficulty</label>
+
+    <select id="difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard" selected>Hard</option>
+    </select>
+</div>
+
+            <h3 id="status" role="status" aria-live="polite">
+                Your turn (X).
+            </h3>
+
+            <div
+                id="board"
+                class="board"
+                role="group"
+                aria-label="Tic-Tac-Toe board"
+            ></div>
+
+            <div class="controls">
+                <button id="blockButton" class="block-button">
+                    Use Power Block
+                </button>
+
+                <button id="restartButton" class="restart-button">
+                    Restart Game
+                </button>
+            </div>
+
+            <div class="search-panel">
+                <h3>AI Search Information</h3>
+
+                <p id="searchInfo">Nodes visited: 0</p>
+                <p id="moveInfo">
+                    AI decision: Waiting for game
+                </p>
+
+                <p class="algorithm">
+                    Algorithm: Minimax with Alpha-Beta Pruning
+                </p>
+            </div>
+
+        </section>
+
+        <section class="instructions">
+            <h3>How to Play</h3>
+
+            <ul>
+                <li>Be the first to get three symbols in a row.</li>
+                <li>You play as X and the AI plays as O.</li>
+                <li>Use your Power Block once per game.</li>
+                <li>Power Block consumes your entire turn.</li>
+                <li>The block expires after the opponent's next normal move.</li>
+                <li>Only one block can be active at a time.</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>SCSJ3353 Artificial Intelligence | Class Activity 4.2</p>
+            <p>Tic-Tac-Toe: Power Blocks</p>
+        </footer>
+
+    </main>
+
+    <script type="module" src="game.js"></script>
+
+</body>
+</html>
