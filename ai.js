@@ -336,3 +336,31 @@ export function findBestMove(state, depth = 6) {
         nodesVisited: nodes.count
     };
 }
+
+// compare of efficiency Minimax with Alpha-Beta Pruning
+export function compareAlgorithms(state, depth) {
+    const minimaxNodes = { count: 0 };
+    const alphaBetaNodes = { count: 0 };
+
+    const minimaxScore = minimax(
+        state,
+        depth,
+        minimaxNodes
+    );
+
+    const alphaBetaScore = alphaBeta(
+        state,
+        depth,
+        -Infinity,
+        Infinity,
+        alphaBetaNodes
+    );
+
+    return {
+        depth,
+        minimaxScore,
+        minimaxNodes: minimaxNodes.count,
+        alphaBetaScore,
+        alphaBetaNodes: alphaBetaNodes.count
+    };
+}
