@@ -1,18 +1,11 @@
 
 // game.js
 
-import {
-    createInitialState,
-    getWinner,
-    isTerminal,
-    getLegalMoves,
-    applyMove,
-    findBestMove
-} from "./ai.js";
 
 let gameState = createInitialState();
 let powerBlockMode = false;
 let aiThinking = false;
+let aiTimer = null;
 
 const difficultySelect = document.getElementById("difficulty");
 
@@ -197,7 +190,7 @@ function makeAIMove() {
     renderBoard();
     updateStatus();
 
-    setTimeout(() => {
+    aiTimer = setTimeout(() => {
 let result;
 
 if (currentDifficulty === "easy") {
@@ -257,6 +250,7 @@ difficultySelect.addEventListener("change", () => {
 
     currentDifficulty = difficultySelect.value;
 
+    clearTimeout(aiTimer);
     gameState = createInitialState();
 
     powerBlockMode = false;
@@ -273,6 +267,7 @@ difficultySelect.addEventListener("change", () => {
 
 // Restart game
 restartButton.addEventListener("click", () => {
+    clearTimeout(aiTimer);
     gameState = createInitialState();
 
     powerBlockMode = false;

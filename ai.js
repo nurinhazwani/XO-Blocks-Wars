@@ -3,7 +3,7 @@
 // Tic-Tac-Toe: Power Blocks
 // AI = O (MAX), Human = X (MIN)
 
-export const WINNING_LINES = [
+const WINNING_LINES = [
     [0, 1, 2],
     [3, 4, 5],
     [6, 7, 8],
@@ -14,7 +14,7 @@ export const WINNING_LINES = [
     [2, 4, 6]
 ];
 
-export function createInitialState() {
+function createInitialState() {
     return {
         board: Array(9).fill(""),
         currentPlayer: "X",
@@ -27,7 +27,7 @@ export function createInitialState() {
     };
 }
 
-export function cloneState(state) {
+function cloneState(state) {
     return {
         board: [...state.board],
         currentPlayer: state.currentPlayer,
@@ -38,7 +38,7 @@ export function cloneState(state) {
 }
 
 // Check the winner
-export function getWinner(state) {
+function getWinner(state) {
     for (const line of WINNING_LINES) {
         const [a, b, c] = line;
 
@@ -55,7 +55,7 @@ export function getWinner(state) {
 }
 
 // Check terminal state
-export function isTerminal(state) {
+function isTerminal(state) {
     return (
         getWinner(state) !== null ||
         state.board.every(cell => cell !== "")
@@ -63,7 +63,7 @@ export function isTerminal(state) {
 }
 
 // Generate legal moves
-export function getLegalMoves(state) {
+function getLegalMoves(state) {
     if (isTerminal(state)) return [];
 
     const moves = [];
@@ -105,7 +105,7 @@ export function getLegalMoves(state) {
 }
 
 // Apply a move and return a new state
-export function applyMove(state, move) {
+function applyMove(state, move) {
     if (isTerminal(state)) {
         throw new Error("Game has already ended.");
     }
@@ -148,7 +148,7 @@ export function applyMove(state, move) {
 }
 
 // Evaluation from AI (O) perspective
-export function evaluateState(state) {
+function evaluateState(state) {
     const winner = getWinner(state);
 
     if (winner === "O") return 100;
@@ -179,7 +179,7 @@ export function evaluateState(state) {
 }
 
 // Plain Minimax
-export function minimax(state, depth, nodes = { count: 0 }) {
+function minimax(state, depth, nodes = { count: 0 }) {
     nodes.count++;
 
     // Terminal states must be checked first
@@ -229,7 +229,7 @@ export function minimax(state, depth, nodes = { count: 0 }) {
 }
 
 // Minimax with Alpha-Beta Pruning
-export function alphaBeta(
+function alphaBeta(
     state,
     depth,
     alpha = -Infinity,
@@ -302,7 +302,7 @@ export function alphaBeta(
 }
 
 // Find the AI's best move
-export function findBestMove(state, depth = 6) {
+function findBestMove(state, depth = 6) {
     const nodes = { count: 0 };
     let bestMove = null;
     let bestScore = -Infinity;
@@ -338,7 +338,7 @@ export function findBestMove(state, depth = 6) {
 }
 
 // compare of efficiency Minimax with Alpha-Beta Pruning
-export function compareAlgorithms(state, depth) {
+function compareAlgorithms(state, depth) {
     const minimaxNodes = { count: 0 };
     const alphaBetaNodes = { count: 0 };
 
@@ -363,4 +363,9 @@ export function compareAlgorithms(state, depth) {
         alphaBetaScore,
         alphaBetaNodes: alphaBetaNodes.count
     };
+}
+
+// For Node tests
+if (typeof module !== "undefined") {
+    module.exports = { WINNING_LINES,createInitialState,getWinner,isTerminal,getLegalMoves,applyMove,evaluateState,minimax,alphaBeta,findBestMove,compareAlgorithms };
 }
