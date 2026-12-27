@@ -1,4 +1,5 @@
 # XO: Blocks Wars
+
 ## Tic-Tac-Toe: Power Blocks
 
 ### 1. Game Description
@@ -67,6 +68,7 @@ XO-Blocks-Wars/
 ├── style.css
 ├── game.js
 ├── ai.js
+├── test.js
 └── README.md
 ```
 
@@ -74,11 +76,13 @@ XO-Blocks-Wars/
 - `style.css` – Game layout and styling.
 - `game.js` – Game controls, player interactions and AI gameplay.
 - `ai.js` – Game logic, Minimax algorithm and Alpha-Beta Pruning.
+- `test.js` – Contains test cases to verify game logic and AI functionality.
 - `README.md` – Project description and instructions.
 
 ### 7. How to Run the Game Offline
 
 **Requirements:**
+
 - A web browser.
 - Python installed on your computer.
 
@@ -114,3 +118,146 @@ For further technical details, refer to `Documentation.pdf`, which contains:
 - Team Contributions.
 - Verification Steps.
 
+### 9. Worked Search Trace
+
+This section demonstrates how the AI evaluates possible moves using Minimax and Alpha-Beta Pruning.
+
+**Initial Game State**
+
+- AI: O (MAX)
+- Human: X (MIN)
+- Current player: O
+- Existing X symbol: Cell 5
+- Search depth: 3
+- Both Power Blocks are unused.
+
+**Possible Actions**
+
+The AI can perform two types of actions:
+
+- Place: Put O in an empty cell.
+- Block: Block an empty cell using Power Block.
+
+#### 9.1 Minimax Search Tree
+
+The Minimax algorithm evaluates possible game states by considering the best decisions for both players.
+
+- MAX selects the highest score.
+- MIN selects the lowest score.
+- Leaf nodes contain evaluation scores.
+
+**Minimax Calculation**
+
+**Step 1: Evaluate the Leaf Nodes**
+
+The AI evaluates possible game outcomes using the evaluation function implemented in `ai.js`. Each leaf node is assigned a score based on the resulting game state.
+
+**Step 2: MIN Selects the Lowest Score**
+
+The human player (X) acts as MIN and selects the lowest score from the available responses.
+
+Examples:
+
+- Place O at Cell 1: MIN selects 0.
+- Place O at Cell 2: MIN selects -1.
+- Block Cell 1: MIN selects -3.
+
+**Step 3: MAX Selects the Highest Score**
+
+The AI (O) acts as MAX and compares the scores returned by the MIN nodes.
+
+The root values are:
+
+| AI Action           | MIN Score |
+| ------------------- | --------: |
+| Place O at Cell 1   |         0 |
+| Place O at Cell 2   |        -1 |
+| Place O at Cell 3   |         0 |
+| Place O at Cell 4   |        -1 |
+| Place O at Cell 6   |        -1 |
+| Place O at Cell 7   |         0 |
+| Place O at Cell 8   |        -1 |
+| Place O at Cell 9   |         0 |
+| Legal Block Actions |        -3 |
+
+MAX selects the highest score:
+
+MAX = max (0, -1, 0, -1, -1, 0, -1, 0, -3)
+
+**Best Move: Place O at Cell 1 (Score = 0).**
+
+Cell 1 is selected because it is the first move among the actions with the highest score.
+
+**Evaluation Function**
+
+| Condition         | Score |
+| ----------------- | ----: |
+| O wins            |  +100 |
+| X wins            |  -100 |
+| O has 2 in a line |    +8 |
+| X has 2 in a line |    -8 |
+| O has 1 in a line |    +1 |
+| X has 1 in a line |    -1 |
+| Draw              |     0 |
+
+#### 9.2 Alpha-Beta Pruning Search Tree
+
+Alpha (α) represents the best score for MAX, while Beta (β) represents the best score for MIN.
+
+When α ≥ β, the remaining branches are pruned because they cannot affect the final decision.
+
+**Alpha-Beta Pruning Calculation**
+
+**Step 1: Evaluate the First Branch**
+
+The AI evaluates Place O at Cell 1.
+
+- MIN returns a score of 0.
+- MAX updates α = 0.
+
+**Step 2: Evaluate the Second Branch**
+
+The AI evaluates Place O at Cell 2.
+
+- X places at Cell 1.
+- The resulting score is -1.
+- MIN updates β = -1.
+
+**Step 3: Apply the Pruning Condition**
+
+The algorithm checks the pruning condition:
+
+α ≥ β
+
+0 ≥ -1
+
+Since α is greater than β, the remaining branches under this MIN node are pruned because they cannot affect MAX's final decision.
+
+**Step 4: Select the Best Move**
+
+After evaluating the necessary branches, MAX retains the best move found so far: Place O at Cell 1 with a score of 0.
+
+#### 9.3 Comparison Results
+
+Both Minimax and Alpha-Beta Pruning use the same initial game state and search depth of 3.
+
+| Algorithm          | Search Depth | Score | Nodes Visited |
+| ------------------ | -----------: | ----: | ------------: |
+| Minimax            |            3 |     0 |          1585 |
+| Alpha-Beta Pruning |            3 |     0 |           320 |
+
+**Analysis**
+
+Both algorithms produce the same evaluation score of 0. However, Minimax visits 1,585 nodes, while Alpha-Beta Pruning visits only 320 nodes.
+
+Alpha-Beta Pruning visits 1,265 fewer nodes, reducing the number of visited nodes by approximately 79.8%.
+
+Therefore, Alpha-Beta Pruning is more efficient because it skips unnecessary branches while maintaining the same evaluation result.
+
+#### 9.4 Final Decision
+
+The AI selects the action with the highest evaluation score. Both Minimax and Alpha-Beta Pruning produce the same decision when using the same search depth and move ordering.
+
+For this search trace, the best move is **Place O at Cell 1 (Score = 0)**.
+
+However, Alpha-Beta Pruning reduces the number of nodes explored by skipping unnecessary branches.
